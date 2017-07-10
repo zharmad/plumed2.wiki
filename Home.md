@@ -60,3 +60,6 @@ Example plumed files are shown below:
 `RESTRAINT ARG=q.w,q.x,q.y,q.z AT=0.1130,0.8924,0.0860,-0.4282 KAPPA=24.94,24.94,24.94,24.94 LABEL=rest0`
 
 `PRINT STRIDE=250 ARG=q.w,q.x,q.y,q.z,rest0.bias FILE=colvar-0`
+
+# Citation
+I suggest to cite the latest PLUMED-2 paper, and the JPCB paper in 2017: http://pubs.acs.org/doi/abs/10.1021/acs.jpcb.6b11703
