@@ -1,24 +1,28 @@
 # Readme and installation notes
-If there are questions, please contact me at pchen@embl.de - I usually check emails twice on weekdays. I do not currently have a unit-testing suite built to test all changes, so some of the constraints may not be working as intended as I last checked them. 
+If there are questions, please contact me at chen.buo.jia@gmail.com. I do not currently have a unit-testing suite built to test all changes, so some of the constraints may not be working as intended as I last checked them. 
 
 ## Introduction and Download
 This is a forked distribution of PLUMED v2.X from Bussi lab, adding the ability to:
-* compute relative quaternion orientationsof a set of coordinates to an external reference PDB files
+* compute relative quaternion orientations of a set of coordinates to an external reference PDB files
 * compute the relative orientations between two domains, where the unit-quaternion is defined using two reference files.
-* impose a non-rigorous orientation constraint. By non-rigorous, I mean that the forces imposed are not strictly speaking pure rotational forces. The gradients imposed by a harmonic potential to a quaternion do not mathematically point along the hypersphere surface.
+* impose a non-rigorous orientation constraint. By non-rigorous, I mean that the forces imposed by the harmonic potential are not pure rotational forces and have a small component normal to the 4D hypersphere.
 
 The branch containing the quaternion orientations is called "orient-q", currently forked off the v2.5 release. An older version of the branch existed if you have downloaded before 17.04.2019; this was deleted to clean the commit history of a problematic failed merge with v2.4.
 
-After cloning this fork, checkout orient-q. The fork contains only the following:
+After cloning this fork, switch to the branch "orient-q" by running:
+
+`git checkout orient-q`
+
+The fork contains the following:
 * Creation of src/colvar/Quaternion.cpp (containing the COLVAR)
 * Editing of src/tools/Vector.h (containing the 4D vector manipulation primitives)
 
-## Installation (last updated v2.3, should work natively in v2.5)
-The quaternion module should not require additional programs aside from PLUMED's own requirements. But as an example, here is one of my configuration flags using MPI, GSL and an external LAPACK.
+## Installation (last updated v2.3, should work natively in):
+The quaternion module should not require additional programs aside from PLUMED's own requirements, so `./configure --prefix=(install location)` should be fine. As an example, here is one of my configuration flags using MPI, GSL and an external LAPACK.
 
 `./configure --prefix=/local/pchen/programs/plumed-dev --enable-shared --enable-mpi --enable-gsl --enable-debug --enable-external-lapack CXXFLAGS="-O3"`
 
-This was installed on Centos 6.x, 7.x, and an Ubuntu.
+This was installed on Centos 6.x, 7.x, and several recent Ubuntu versions.
 
 ## Usage
 The colvar QUATERNION contains the elements w,x,y,z individually. This is tracked with respect to a reference file by computing an RMSD fit, copied from the RMSD colvar. Documentation also available within Quaternion.cpp
